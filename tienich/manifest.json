@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "LIMINAL Get Cookie",
+  "version": "1.5",
+  "description": "Lấy cookie của trang web hiện tại ở nhiều định dạng (Header String, Netscape, JSON).",
+  "permissions": [
+    "activeTab",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon256.png"
+  },
+  "icons": {
+    "48": "icon256.png",
+    "128": "icon256.png",
+    "256": "icon256.png"
+  },
+  "extension_id_code": "DG-Cookie-v1.0"
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- THÊM DÒNG NÀY ĐỂ SỬA LỖI MÃ HÓA CHỮ -->
+  <meta charset="UTF-8">
+  
+  <title>Get Cookie</title>
+  <style>
+    /* Font chữ hiện đại và dễ đọc */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      width: 450px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+      color: #1a1a1a;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Style cho hộp chọn định dạng */
+    .format-selector {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .format-selector label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-right: 10px;
+      color: #555;
+    }
+    .format-selector select {
+      flex-grow: 1;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #fff;
+    }
+
+    /* Style cho các nút bấm */
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    button:active {
+        transform: scale(0.98);
+    }
+    #getCookieBtn {
+      background-color: #007bff;
+      color: white;
+    }
+    #getCookieBtn:hover {
+      background-color: #0056b3;
+    }
+    .copy-button {
+        background-color: #28a745;
+        color: white;
+    }
+    .copy-button:hover {
+        background-color: #218838;
+    }
+    .copy-button:disabled {
+      background-color: #a5d6a7;
+      cursor: not-allowed;
+    }
+
+    /* Style cho khung văn bản */
+    textarea {
+      width: 100%;
+      height: 220px;
+      box-sizing: border-box;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px;
+      background-color: #f7f7f7;
+      resize: vertical;
+    }
+    
+    /* Style cho chân trang */
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cookie Getter</h1>
+    
+    <div class="format-selector">
+      <label for="formatSelect">Định dạng:</label>
+      <select id="formatSelect">
+        <option value="header-string" selected>Header String</option>
+        <option value="netscape">Netscape</option>
+        <option value="json">JSON</option>
+      </select>
+    </div>
+    
+    <button id="getCookieBtn">Lấy Cookie Trang Hiện Tại</button>
+    <button id="copyBtn" class="copy-button" disabled>Sao chép (Copy)</button>
+    
+    <textarea id="cookieOutput" readonly placeholder="Cookie sẽ được hiển thị ở đây..."></textarea>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 LIMINAL · Hoàng Lâm - All Rights Reserved</p>
+    <!-- THÊM PHẦN NÀY ĐỂ HIỂN THỊ MÃ NHẬN DẠNG -->
+    <p id="extension-id"></p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
