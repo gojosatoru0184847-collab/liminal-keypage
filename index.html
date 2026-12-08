@@ -8,13 +8,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LIMINAL · Lấy Key">
 <meta property="og:description" content="Nhận key LIMINAL - Hoàng Lâm">
-<meta property="og:image" content="avatar.jpg">
+<meta property="og:image" content="https://gojosatoru0184847-collab.github.io/liminal-keypage/avatar.jpg">
+<meta property="og:image:alt" content="LIMINAL · Hoàng Lâm">
+<meta property="og:url" content="https://gojosatoru0184847-collab.github.io/liminal-keypage/">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary">
 <title>LIMINAL · Lấy Key</title>
 <link rel="icon" href="avatar.jpg" type="image/jpeg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
 
 :root {
     --primary-color: #6a00ff;
@@ -41,6 +47,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    padding-bottom: 90px;
     position: relative;
     overflow-x: hidden;
 }
@@ -328,9 +335,92 @@ h2 span {
     font-weight: 600;
 }
 
+.btn-getkey {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #ffdf9e, #f5c26b);
+    color: #0b0e17;
+    font-weight: 900;
+    padding: 13px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin: 2px 0 0;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(245, 194, 107, .25);
+}
+
+.steps-list {
+    list-style: none;
+    margin: 4px 0 14px;
+    padding: 0;
+    text-align: left;
+}
+
+.steps-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.step-num {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary-color), #8e2de2);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.steps-list p {
+    margin: 2px 0 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #444;
+}
+
+.steps-list li > div {
+    flex: 1;
+}
+
+.cookie-warning {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #8a6d00;
+    background: rgba(247, 212, 10, .15);
+    border: 1px solid rgba(212, 175, 55, .55);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.btn:focus-visible,
+.btn-getkey:focus-visible,
+#key-display:focus-visible {
+    outline: 3px solid #00d4ff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .profile-card::before {
+        animation: none;
+    }
+    * {
+        transition: none !important;
+    }
+}
+
 @media (max-width: 768px) {
     body {
         padding: 10px;
+        padding-bottom: 90px;
     }
     .profile-card {
         padding: 20px 15px;
@@ -362,21 +452,38 @@ h2 span {
         <h2>
             <span>LIMINAL</span>
             <i class="fas fa-circle-check" style="font-size:16px;color:#00d4ff;"></i>
-            <img height="18" src="vietnam.gif" alt="Flag">
+            <img height="18" src="vietnam.gif" alt="Cờ Việt Nam">
         </h2>
         <div class="name-sub">Hoàng Lâm</div>
     </div>
 
-    <div class="instruction-text">Mở link có <b>?key=...</b> rồi bấm COPY để lấy Key</div>
-
-    <div class="key-container">
-        <input type="text" id="key-display" value="Chưa có key" readonly autocomplete="off" spellcheck="false">
-        <button id="copy-button" class="btn btn-copy" disabled>COPY</button>
-    </div>
-
-    <div class="key-status" id="key-status">Chưa nhận được key</div>
-
-    <a href="https://liminal-hub.gojosatoru0184847.workers.dev/getkey" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#ffdf9e,#f5c26b);color:#0b0e17;font-weight:900;padding:13px 16px;border-radius:12px;text-decoration:none;margin:2px 0 10px;font-size:14px;box-shadow:0 10px 30px rgba(245,194,107,.25)">🎁 LẤY KEY MIỄN PHÍ QUA LINK4M</a>
+    <ol class="steps-list">
+        <li>
+            <span class="step-num">1</span>
+            <div>
+                <p>Bấm nút bên dưới và vượt Link4M.</p>
+                <a href="https://liminal-hub.gojosatoru0184847.workers.dev/getkey" class="btn-getkey" target="_blank" rel="noopener">🎁 LẤY KEY MIỄN PHÍ QUA LINK4M</a>
+            </div>
+        </li>
+        <li>
+            <span class="step-num">2</span>
+            <div>
+                <p>Vượt xong, bạn sẽ được đưa về trang này kèm key.</p>
+            </div>
+        </li>
+        <li>
+            <span class="step-num">3</span>
+            <div>
+                <p>Bấm COPY để sao chép key.</p>
+                <!-- TODO: điền hạn dùng của key (ví dụ: thời lượng hiệu lực) -->
+                <div class="key-container">
+                    <input type="text" id="key-display" value="Chưa có key" readonly autocomplete="off" spellcheck="false" aria-label="Key của bạn">
+                    <button id="copy-button" class="btn btn-copy" disabled>COPY</button>
+                </div>
+                <div class="key-status" id="key-status" aria-live="polite">Chưa nhận được key</div>
+            </div>
+        </li>
+    </ol>
 
     <button id="music-control" class="btn btn-music"><i class="fas fa-music"></i> Bật Nhạc</button>
 
@@ -389,9 +496,11 @@ h2 span {
             <label>NHÓM ZALO</label>
             <a href="https://zalo.me/g/0cxqzl9v5cgaskppyfqh" class="btn btn-link" target="_blank" rel="noopener"><i class="fas fa-users"></i> Tham gia</a>
         </div>
+        <!-- TODO: điền mô tả tool Get Cookie, link mã nguồn và SHA256 của file tienich/GetCookie.zip -->
         <div class="contact-item" style="grid-column: 1 / -1;">
             <label>GET COOKIE</label>
             <a href="tienich/GetCookie.zip" class="btn btn-link" download><i class="fas fa-cookie-bite"></i> Tải về</a>
+            <div class="cookie-warning">Cookie là dữ liệu đăng nhập của bạn. Tuyệt đối không gửi cookie cho bất kỳ ai.</div>
         </div>
     </div>
 
@@ -406,7 +515,7 @@ h2 span {
     <small style="opacity:.6">Music: SoundHelix.com</small>
 </div>
 
-<audio id="background-music" loop>
+<audio id="background-music" loop preload="none">
     <source src="nhac.mp3" type="audio/mpeg">
     Trình duyệt của bạn không hỗ trợ audio.
 </audio>
@@ -414,12 +523,22 @@ h2 span {
 <script>
 // --- SCRIPTS ---
 
-// Get key from URL (?key=...)
+// Get key from URL (?key=...), lưu vào sessionStorage và xoá ?key= khỏi thanh địa chỉ
 const params = new URLSearchParams(window.location.search);
-const key = (params.get('key') || '').trim();
+let key = (params.get('key') || '').trim().slice(0, 200);
 const keyDisplay = document.getElementById('key-display');
 const keyStatus = document.getElementById('key-status');
 const copyButton = document.getElementById('copy-button');
+
+if (key) {
+    try { sessionStorage.setItem('liminal_key', key); } catch (e) { /* sessionStorage không khả dụng */ }
+    try {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+    } catch (e) { /* history không khả dụng */ }
+} else {
+    try { key = (sessionStorage.getItem('liminal_key') || '').trim().slice(0, 200); } catch (e) { key = ''; }
+}
 
 if (key) {
     keyDisplay.value = key;
@@ -462,22 +581,26 @@ copyButton.addEventListener('click', async () => {
     }
 });
 
-// Music Control
+// Music Control — nhãn nút cập nhật theo sự kiện play/pause của audio, không tự giữ biến trạng thái
 const music = document.getElementById('background-music');
 const musicControl = document.getElementById('music-control');
-let isPlaying = false;
+
+music.addEventListener('play', () => {
+    musicControl.innerHTML = '<i class="fas fa-pause"></i> Tắt Nhạc';
+});
+
+music.addEventListener('pause', () => {
+    musicControl.innerHTML = '<i class="fas fa-music"></i> Bật Nhạc';
+});
 
 musicControl.addEventListener('click', () => {
-    if (isPlaying) {
-        music.pause();
-        musicControl.innerHTML = '<i class="fas fa-music"></i> Bật Nhạc';
-    } else {
+    if (music.paused) {
         music.play().catch(error => {
             console.error('Audio playback failed:', error);
         });
-        musicControl.innerHTML = '<i class="fas fa-pause"></i> Tắt Nhạc';
+    } else {
+        music.pause();
     }
-    isPlaying = !isPlaying;
 });
 
 // Date and Time
