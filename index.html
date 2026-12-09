@@ -519,11 +519,7 @@ let key = (params.get('key') || '').trim().slice(0, 200);
 const keyDisplay = document.getElementById('key-display');
 const keyStatus = document.getElementById('key-status');
 const copyButton = document.getElementById('copy-button');
-const step1Text = document.getElementById('step1-text');
-const step2Text = document.getElementById('step2-text');
-const getkeyBtn = document.getElementById('getkey-button');
-let API_BASE = 'https://liminal-hub.gojosatoru0184847.workers.dev';
-try { if (getkeyBtn) API_BASE = new URL(getkeyBtn.href).origin; } catch (e) { /* dung mac dinh */ }
+const API_BASE = 'https://liminal-hub.gojosatoru0184847.workers.dev';
 
 function cleanUrlParams() {
     try {
@@ -531,11 +527,7 @@ function cleanUrlParams() {
         window.history.replaceState({}, document.title, cleanUrl);
     } catch (e) { /* history khong kha dung */ }
 }
-function markReturnedHome() {
-    if (step1Text) step1Text.textContent = 'Bạn đã vượt Link4M xong và được đưa về trang này.';
-    if (step2Text) step2Text.textContent = 'Key của bạn đã hiện ở bước 3 — bấm COPY để sao chép.';
-    if (getkeyBtn) getkeyBtn.textContent = '🎁 LẤY THÊM KEY MIỄN PHÍ';
-}
+function markReturnedHome() { /* trang nay chi nhan key sau khi vuot xong */ }
 function showKey(k) {
     key = String(k || '').trim().slice(0, 200);
     if (!key) return false;
@@ -555,8 +547,6 @@ if (key) {
 } else if (rt) {
     keyStatus.textContent = 'Đang nhận key từ hệ thống...';
     keyStatus.classList.remove('ok');
-    if (step1Text) step1Text.textContent = 'Bạn đã vượt Link4M xong và được đưa về trang này.';
-    if (step2Text) step2Text.textContent = 'Đang đổi mã nhận key lấy key thật, chờ một chút...';
     fetch(API_BASE + '/api/getkey/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -571,8 +561,6 @@ if (key) {
                 keyStatus.textContent = (data && data.message) || 'Mã nhận key không hợp lệ hoặc đã hết hạn. Bấm nút trên để lấy lại từ đầu.';
                 keyStatus.classList.remove('ok');
                 copyButton.disabled = true;
-                if (step1Text) step1Text.textContent = 'Mã nhận key không hợp lệ hoặc đã hết hạn. Bấm nút bên dưới để lấy key lại từ đầu.';
-                if (step2Text) step2Text.textContent = 'Vượt Link4M xong, bạn sẽ được đưa về đúng trang này và key sẽ hiện ở bước 3.';
             }
         })
         .catch(() => {
